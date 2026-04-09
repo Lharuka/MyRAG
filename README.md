@@ -3,7 +3,7 @@
 一个基于 Python 的模块化检索增强生成（RAG）系统，支持多种文档格式、多路召回策略和灵活的模型配置。
 
 ## 📢 声明
-**几乎纯 Vibe Coding 生成。**
+**几乎纯 Vibe Coding 生成，使用 `kimi-code/kimi-for-coding`。**
 
 ## ✨ 项目特色
 
