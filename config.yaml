@@ -1,0 +1,87 @@
+# MyRAG 配置文件
+# 修改此文件来自定义系统行为
+
+# ==================== 模型配置 ====================
+models:
+  # LLM 模型配置
+  llm:
+    provider: "moonshot"           # 供应商: moonshot, openai, local 等
+    # API Key 设置方式（三选一）：
+    # 1. 直接填写: api_key: "sk-xxxxxxxx"
+    # 2. 环境变量: api_key: "${LLM_API_KEY}"
+    # 3. 留空: 自动从环境变量 LLM_API_KEY 或 MOONSHOT_API_KEY 读取
+    api_key: ${MOONSHOT_API_KEY}
+    base_url: "https://api.moonshot.cn/v1"
+    model: "kimi-k2.5"             # 模型名称
+    temperature: 1.0
+    max_tokens: 2048
+  
+  # Embedding 模型配置
+  embedding:
+    provider: "siliconflow"        # 供应商: siliconflow, openai, local 等
+    # API Key 设置方式：
+    # 1. 直接填写: api_key: "sk-xxxxxxxx"
+    # 2. 环境变量: api_key: "${EMBEDDING_API_KEY}"
+    # 3. 留空: 自动从环境变量 EMBEDDING_API_KEY 或 SILICONFLOW_API_KEY 读取
+    api_key: ${SILICONFLOW_API_KEY}
+    base_url: "https://api.siliconflow.cn/v1"
+    model: "BAAI/bge-m3"           # 模型名称
+    batch_size: 64                 # 批处理大小
+  
+  # Reranker 模型配置
+  reranker:
+    provider: "siliconflow"        # 供应商: siliconflow, local 等
+    # API Key 设置方式：
+    # 1. 直接填写: api_key: "sk-xxxxxxxx"
+    # 2. 环境变量: api_key: "${RERANKER_API_KEY}"
+    # 3. 留空: 自动从环境变量 RERANKER_API_KEY 或 SILICONFLOW_API_KEY 读取
+    api_key: ${SILICONFLOW_API_KEY}
+    base_url: "https://api.siliconflow.cn/v1"
+    model: "BAAI/bge-reranker-v2-m3"  # 模型名称
+    enabled: true                  # 是否启用重排序
+
+# ==================== 向量数据库配置 ====================
+vectorstore:
+  persist_directory: "./chroma_db"  # 向量库存储目录
+  collection_name: "default"  # 默认集合名称
+  similarity_threshold: 0.5  # 相似度阈值 (0-1)
+
+# ==================== 文档处理配置 ====================
+document:
+  chunk_size: 500  # 文档切分大小
+  chunk_overlap: 50  # 切分重叠大小
+  enable_multi_vector: true  # 是否启用多向量策略
+  smaller_chunk_size: 200  # 小片段大小（多向量策略用）
+
+# ==================== RAG 检索配置 ====================
+retrieval:
+  # 基础检索配置
+  top_k: 10  # 向量检索返回数量
+  
+  # 多查询扩展配置
+  enable_multi_query: true  # 是否启用多查询扩展
+  num_multi_queries: 3  # 生成的查询变体数量
+  
+  # 重排序配置
+  enable_reranker: true  # 是否启用重排序
+  rerank_k: 5  # 重排序后保留的文档数
+
+# ==================== 高级 RAG 配置 ====================
+advanced_rag:
+  # HyDE (Hypothetical Document Embeddings)
+  enable_hyde: false  # 是否启用 HyDE
+  
+  # 查询分解
+  enable_query_decomposition: false  # 是否启用查询分解
+
+# ==================== 对话配置 ====================
+chat:
+  stream: true  # 默认流式输出
+  use_history: false  # 默认不使用对话历史
+  max_history: 10  # 最大历史轮数
+  show_sources: true  # 默认不显示参考来源
+
+# ==================== 日志配置 ====================
+logging:
+  level: "INFO"  # 日志级别: DEBUG, INFO, WARNING, ERROR
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
